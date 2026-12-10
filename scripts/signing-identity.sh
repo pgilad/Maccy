@@ -5,7 +5,7 @@ set -euo pipefail
 NAME=${MACCY_SIGN_IDENTITY:-"Gilad Peleg Local Signing"}
 KEYCHAIN="$HOME/Library/Keychains/login.keychain-db"
 
-if security find-identity -v -p codesigning | grep -Fq -- "$NAME"; then
+if security find-identity -v -p codesigning | grep -F -- "$NAME" >/dev/null; then
   echo "\"$NAME\" is valid for code signing."
   exit 0
 fi

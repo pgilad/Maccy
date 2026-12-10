@@ -4,15 +4,17 @@
 # Environment:
 #   MACCY_SIGN_IDENTITY  Override the shared local signing identity. See README for ad-hoc builds.
 #   APP_DIR              Output path. Default: build/Maccy.app
+#   SWIFT                Swift executable. Default: swift
 #   SWIFT_FLAGS          Extra flags for swift build, for example -Xswiftc -warnings-as-errors
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
 APP_DIR=${APP_DIR:-build/Maccy.app}
+SWIFT=${SWIFT:-swift}
 IDENTITY=${MACCY_SIGN_IDENTITY:-"Gilad Peleg Local Signing"}
 
 # Release keychains may not have user trust. codesign checks explicit overrides when signing.
-if [ -z "${MACCY_SIGN_IDENTITY:-}" ] && ! security find-identity -v -p codesigning | grep -Fq -- "$IDENTITY"; then
+if [ -z "${MACCY_SIGN_IDENTITY:-}" ] && ! security find-identity -v -p codesigning | grep -F -- "$IDENTITY" >/dev/null; then
   echo "error: no valid signing identity: $IDENTITY" >&2
   echo "Import the signing identity from your backup, then run make signing-identity." >&2
   exit 1
@@ -28,8 +30,8 @@ fi
 echo "==> Building Maccy $VERSION ($BUILD, $COMMIT)"
 # SWIFT_FLAGS holds several words, so it is not quoted.
 # shellcheck disable=SC2086
-swift build --configuration release --arch arm64 --product Maccy ${SWIFT_FLAGS:-}
-BIN_DIR=$(swift build --configuration release --arch arm64 --show-bin-path)
+"$SWIFT" build --configuration release --arch arm64 --product Maccy ${SWIFT_FLAGS:-}
+BIN_DIR=$("$SWIFT" build --configuration release --arch arm64 --show-bin-path)
 
 echo "==> Assembling $APP_DIR"
 rm -rf "$APP_DIR"

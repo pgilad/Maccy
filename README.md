@@ -24,18 +24,18 @@ Maccy keeps everything you copy and brings it back in a few keystrokes. This for
 
 ## Install
 
-Requires macOS 26 or later on Apple silicon. On first start, grant **Accessibility** (on macOS 27: **Device Control and Data Access**) so Maccy can paste into other apps.
+Requires macOS 27.0 or later on Apple silicon. On first start, grant **Device Control and Data Access** so Maccy can paste into other apps.
 
 ### Download
 
 1. Download `Maccy-<version>-arm64.zip` from the [latest release](https://github.com/pgilad/Maccy/releases/latest). Open it and move **Maccy** to **Applications**.
 2. Open Maccy. macOS blocks the first start, because the app is not notarized. Go to **System Settings → Privacy & Security** and click **Open Anyway**.
 
-To update, replace the app with a newer release. **Check for Updates…** in the menu bar menu tells you when a new release is out. All releases are signed with the same certificate, so macOS keeps the Accessibility permission.
+To update, replace the app with a newer release. **Check for Updates…** in the menu bar menu tells you when a new release is out. All releases use the same signing certificate, so macOS keeps the **Device Control and Data Access** permission.
 
 ### Build from source
 
-Requires the Command Line Tools (`xcode-select --install`). Xcode is not needed.
+Requires Swift 6.4 or later and the macOS 27 SDK. Install the Command Line Tools with `xcode-select --install`, or use Xcode 27 or later.
 
 ```fish
 git clone https://github.com/pgilad/Maccy.git

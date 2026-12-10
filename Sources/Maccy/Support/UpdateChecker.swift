@@ -96,7 +96,7 @@ final class UpdateChecker {
     }
     var request = URLRequest(url: latestRelease, timeoutInterval: 20)
     request.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
-    request.setValue("2022-11-28", forHTTPHeaderField: "X-GitHub-Api-Version")
+    request.setValue("2026-03-10", forHTTPHeaderField: "X-GitHub-Api-Version")
     do {
       let (data, response) = try await session.data(for: request)
       let status = (response as? HTTPURLResponse)?.statusCode ?? 0

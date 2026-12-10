@@ -93,6 +93,7 @@ final class SelfTest {
     defer { pasteboard.releaseGlobally() }
 
     let preferences = Preferences(defaults: defaults)
+    preferences.ocrEnabled = !skipsOCR
     let store: HistoryStore
     do {
       store = try HistoryStore(directory: directory)
@@ -139,7 +140,10 @@ final class SelfTest {
     let imageID = recent.first?.id ?? -1
     check(recent.first?.kind == .image && recent.first?.imageWidth == 640, "image is saved with its size")
     check((try? await store.thumbnail(id: imageID)) != nil, "image thumbnail is made at capture")
-    await waitUntil { controller.processedOCR > ocrBefore }
+    if !skipsOCR {
+      // The first accurate recognition request may need to compile the Vision model.
+      await waitUntil(timeout: .seconds(120)) { controller.processedOCR > ocrBefore }
+    }
     let ocrHits = (try? await store.search(SearchQuery.parse("48213"), limit: 10).hits) ?? []
     checkOCR(ocrHits.first?.id == imageID, "text in the image is searchable (OCR)")
 

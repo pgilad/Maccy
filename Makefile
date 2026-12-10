@@ -24,7 +24,7 @@ build: ## Debug build
 	$(SWIFT) build $(SWIFT_FLAGS)
 
 app: ## Release build, bundled and signed, in build/Maccy.app
-	$(CI_SIGN_ENV) APP_DIR=$(APP_DIR) SWIFT_FLAGS="$(SWIFT_FLAGS)" scripts/bundle.sh
+	$(CI_SIGN_ENV) APP_DIR="$(APP_DIR)" SWIFT="$(SWIFT)" SWIFT_FLAGS="$(SWIFT_FLAGS)" scripts/bundle.sh
 
 dist: app ## Release build zipped for download, with a SHA-256 file
 	rm -f "$(DIST_ZIP)" "$(DIST_ZIP).sha256"
