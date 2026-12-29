@@ -31,7 +31,7 @@ final class HistoryController {
 
   /// Called after an action that must close the panel (paste, copy).
   @ObservationIgnored var closePanel: () -> Void = {}
-  /// The system Accessibility prompt shows once per launch, not at each ↩.
+  /// The system permission prompt shows once per launch, not at each ↩.
   @ObservationIgnored private var didRequestAccess = false
 
   init(
@@ -224,7 +224,7 @@ final class HistoryController {
 
   private func finish(_ delivery: Delivery) {
     if delivery == .paste && !Paster.isTrusted {
-      // The copy succeeded, but the paste needs Accessibility. Keep the panel open, so
+      // The copy succeeded, but the paste needs permission. Keep the panel open, so
       // the message shows: after the close, the next open clears it. The first time,
       // the system prompt explains the problem (it takes the focus and closes the panel).
       toast = "Copied. To paste, allow Maccy in \(Permissions.accessibilityName)."

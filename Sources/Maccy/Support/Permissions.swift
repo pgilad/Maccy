@@ -2,13 +2,10 @@ import AppKit
 import ServiceManagement
 
 enum Permissions {
-  /// Needed to send ⌘V to other apps.
-  static var accessibilityGranted: Bool { Paster.isTrusted }
+  /// The name of the permission to send ⌘V to other apps, in System Settings › Privacy & Security.
+  static let accessibilityName = "System & App Protection Override"
 
-  /// The name of that permission in System Settings › Privacy & Security.
-  static let accessibilityName = "Device Control and Data Access"
-
-  /// macOS 15.4 and later can ask the user before an app reads the pasteboard.
+  /// macOS can ask the user before an app reads the pasteboard.
   /// A clipboard manager needs "always allow".
   static var pasteboardAccess: NSPasteboard.AccessBehavior { NSPasteboard.general.accessBehavior }
 

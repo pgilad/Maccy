@@ -10,7 +10,7 @@ struct GeneralSettings: View {
   @Bindable var preferences: Preferences
   @ViewState private var launchAtLogin = LaunchAtLogin.isEnabled
   @ViewState private var loginItemNeedsApproval = LaunchAtLogin.needsApproval
-  @ViewState private var accessibility = Permissions.accessibilityGranted
+  @ViewState private var pasteAccess = Paster.access
   @ViewState private var pasteboardAccess = Permissions.pasteboardAccessDescription
 
   var body: some View {
@@ -19,16 +19,16 @@ struct GeneralSettings: View {
         PermissionRow(
           title: Permissions.accessibilityName,
           detail: "Needed to paste into other apps. Without it, Maccy copies, and you press ⌘V.",
-          isGranted: accessibility,
-          status: accessibility ? "Allowed" : "Not allowed",
+          isGranted: pasteAccess == .allApps,
+          status: pasteAccessDescription,
           action: {
             Paster.requestAccess()
             Permissions.openAccessibilitySettings()
           }
         )
         PermissionRow(
-          title: "Pasteboard access",
-          detail: "If macOS asks, set Maccy to Always in Paste from Other Apps, then restart Maccy.",
+          title: "Paste from Other Apps",
+          detail: "If macOS asks, set Maccy to Always, then restart Maccy.",
           isGranted: !Permissions.pasteboardAccessNeedsAttention,
           status: pasteboardAccess,
           action: Permissions.openPasteboardSettings
@@ -95,10 +95,18 @@ struct GeneralSettings: View {
   }
 
   private func refreshStatus() {
-    accessibility = Permissions.accessibilityGranted
+    pasteAccess = Paster.access
     pasteboardAccess = Permissions.pasteboardAccessDescription
     launchAtLogin = LaunchAtLogin.isEnabled
     loginItemNeedsApproval = LaunchAtLogin.needsApproval
+  }
+
+  private var pasteAccessDescription: String {
+    switch pasteAccess {
+    case .allApps: "Allowed"
+    case .someApps: "Only some apps"
+    case .none: "Not allowed"
+    }
   }
 
   private var returnKeyDescription: String {

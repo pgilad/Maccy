@@ -24,14 +24,14 @@ Maccy keeps everything you copy and brings it back in a few keystrokes. This for
 
 ## Install
 
-Requires macOS 27.3 or later on Apple silicon. On first start, grant **Device Control and Data Access** so Maccy can paste into other apps.
+Requires macOS 27.3 or later on Apple silicon. On first start, grant **System & App Protection Override** so Maccy can paste into other apps. If you allow only some apps, Maccy pastes into those and copies for the others.
 
 ### Download
 
 1. Download `Maccy-<version>-arm64.zip` from the [latest release](https://github.com/pgilad/Maccy/releases/latest). Open it and move **Maccy** to **Applications**.
 2. Open Maccy. macOS blocks the first start, because the app is not notarized. Go to **System Settings → Privacy & Security** and click **Open Anyway**.
 
-To update, replace the app with a newer release. **Check for Updates…** in the menu bar menu tells you when a new release is out. All releases use the same signing certificate, so macOS keeps the **Device Control and Data Access** permission.
+To update, replace the app with a newer release. **Check for Updates…** in the menu bar menu tells you when a new release is out. All releases use the same signing certificate, so macOS keeps the **System & App Protection Override** permission.
 
 ### Build from source
 
