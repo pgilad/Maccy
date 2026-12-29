@@ -24,7 +24,7 @@ Maccy keeps everything you copy and brings it back in a few keystrokes. This for
 
 ## Install
 
-Requires macOS 27.0 or later on Apple silicon. On first start, grant **Device Control and Data Access** so Maccy can paste into other apps.
+Requires macOS 27.3 or later on Apple silicon. On first start, grant **Device Control and Data Access** so Maccy can paste into other apps.
 
 ### Download
 
@@ -35,7 +35,7 @@ To update, replace the app with a newer release. **Check for Updates…** in the
 
 ### Build from source
 
-Requires Swift 6.4 or later and the macOS 27 SDK. Install the Command Line Tools with `xcode-select --install`, or use Xcode 27 or later.
+Requires Swift 6.4 or later and the macOS 27.3 SDK. Install the Command Line Tools with `xcode-select --install`, or use Xcode 27.3 or later.
 
 ```fish
 git clone https://github.com/pgilad/Maccy.git
@@ -109,7 +109,7 @@ scripts/configure-release-signing.sh /path/to/gilad-peleg-local-signing.p12
 
 The script asks for the backup password, checks that the backup matches the certificate in your login Keychain and has a private key, then stores it in the GitHub `release` environment secrets. It limits that environment to `v*` tags. It does not create a certificate or change your local signing identity. Keep the backup in 1Password and use it on each build Mac.
 
-To release, set the new version in `VERSION`, commit, and push a matching tag. The release workflow tests, builds and signs the app, then publishes the zip with build provenance. The release notes list the commits since the previous tag, without the `Release` commits.
+To release, run `make self-test`, set the new version in `VERSION`, commit, and push a matching tag. GitHub skips the self-test while its runner has a macOS older than 27.3. The release workflow tests, builds and signs the app, then publishes the zip with build provenance. The release notes list the commits since the previous tag, without the `Release` commits.
 
 ```fish
 echo 3.0.2 > VERSION

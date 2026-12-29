@@ -8,7 +8,7 @@ let concurrencySettings: [SwiftSetting] = [
 
 let package = Package(
   name: "Maccy",
-  platforms: [.macOS(.v27)],
+  platforms: [.macOS("27.3")],
   products: [
     .executable(name: "Maccy", targets: ["Maccy"])
   ],

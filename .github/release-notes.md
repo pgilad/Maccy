@@ -1,6 +1,6 @@
 ## Install
 
-Requires macOS 27.0 or later on Apple silicon.
+Requires macOS 27.3 or later on Apple silicon.
 
 1. Download `Maccy-__VERSION__-arm64.zip` below. Open it and move **Maccy** to **Applications**.
 2. Open Maccy. macOS blocks the first start, because the app is not notarized. Go to **System Settings → Privacy & Security** and click **Open Anyway**.

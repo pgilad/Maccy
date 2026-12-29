@@ -21,7 +21,7 @@ jobs:
       attestations: write # store the build provenance
     env:
       # A fixed Xcode, so a runner image update cannot change the compiler.
-      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+      DEVELOPER_DIR: /Applications/Xcode_27.3.app/Contents/Developer
       SWIFT_FLAGS: -Xswiftc -warnings-as-errors
     steps:
       # Pinned to a commit, not a movable tag.
@@ -41,10 +41,19 @@ jobs:
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
       - run: sw_vers && swift --version
       - run: make test
-      - run: make self-test
+      # The runner can have an older macOS than the app needs (actions/runner-images#15597).
+      - name: Self-test
         env:
           # Vision cannot load its text recognition model on this runner.
           MACCY_SELFTEST_SKIP_OCR: '1'
+        run: |
+          MINIMUM=$(plutil -extract LSMinimumSystemVersion raw Resources/Info.plist)
+          CURRENT=$(sw_vers -productVersion)
+          if [ "$(printf '%s\n' "$MINIMUM" "$CURRENT" | sort -V | head -n 1)" = "$MINIMUM" ]; then
+            make self-test
+          else
+            echo "::warning::Skipped the self-test. The app needs macOS $MINIMUM, and the runner has $CURRENT."
+          fi
       - name: Import the signing certificate
         env:
           MACCY_SIGNING_P12: ${{ secrets.MACCY_SIGNING_P12 }}
